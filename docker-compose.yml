@@ -1,0 +1,28 @@
+services:
+  bluecoins-mcp:
+    build: .
+    image: bluecoins-mcp:latest
+    container_name: bluecoins-mcp
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid
+    env_file:
+      - .env
+    environment:
+      BLUECOINS_DATA_DIR: /data
+      DB_STAGING_DIR: /tmp/bluecoins-mcp
+      MCP_TRANSPORT: http
+      HOST: 0.0.0.0
+      PORT: 8000
+    volumes:
+      # Mount the PARENT directory containing bluecoins.fydb read-only so atomic
+      # file replacements from rclone/Cloud Sync are picked up cleanly.
+      - ${HOST_BLUECOINS_DATA_DIR:?Set HOST_BLUECOINS_DATA_DIR in .env}:/data:ro
+    ports:
+      # Bind localhost only; expose externally via Caddy, Nginx, or Cloudflare Tunnel
+      - "127.0.0.1:8000:8000"
