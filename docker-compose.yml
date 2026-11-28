@@ -4,6 +4,7 @@ services:
     image: bluecoins-mcp:latest
     container_name: bluecoins-mcp
     restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
     read_only: true
     security_opt:
       - no-new-privileges:true

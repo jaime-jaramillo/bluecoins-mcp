@@ -37,7 +37,7 @@ Bluecoins (Android) ──► Google Drive ──► NAS sync folder (mounted /d
      ```bash
      python3 -c "import secrets; print(secrets.token_urlsafe(48))"
      ```
-3. Ensure `bluecoins.fydb` and its parent directory are readable by `uid 1000` (the container's `appuser`), or set `user: "<nas-uid>:<nas-gid>"` in `docker-compose.yml`.
+3. Set `PUID` and `PGID` in `.env` to match a NAS user with read access to `bluecoins.fydb` (run `id` on your NAS to check; defaults to `1000:1000`). `docker-compose.yml` passes these directly via `user: "${PUID:-1000}:${PGID:-1000}"` while keeping `read_only: true`, `cap_drop: ALL`, and `no-new-privileges`.
 4. Build and start:
    ```bash
    docker compose up -d --build
@@ -148,6 +148,7 @@ All 13 tools carry read-only MCP annotations (`read_only_hint=True`, `destructiv
 | Variable | Default | Description |
 | --- | --- | --- |
 | `HOST_BLUECOINS_DATA_DIR` | *(required in Compose)* | Host NAS directory containing `bluecoins.fydb` |
+| `PUID` / `PGID` | `1000` / `1000` | UID and GID used by Docker Compose (`user:`) to read the NAS bind mount without root |
 | `BLUECOINS_DATA_DIR` | `/data` | Directory path inside the app/container |
 | `BLUECOINS_DB_FILENAME` | `bluecoins.fydb` | SQLite database filename |
 | `DB_SYNC_CHECK_INTERVAL_SECONDS` | `5.0` | Minimum interval between NAS file stat checks |

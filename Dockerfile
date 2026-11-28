@@ -18,6 +18,7 @@ FROM python:3.13-slim-bookworm AS runtime
 
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \
+    HOME=/tmp \
     BLUECOINS_DATA_DIR=/data \
     BLUECOINS_DB_FILENAME=bluecoins.fydb \
     DB_STAGING_DIR=/tmp/bluecoins-mcp \
