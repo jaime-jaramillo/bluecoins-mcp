@@ -1,7 +1,7 @@
 services:
   bluecoins-mcp:
+    image: ghcr.io/jaime-jaramillo/bluecoins-mcp:latest
     build: .
-    image: bluecoins-mcp:latest
     container_name: bluecoins-mcp
     restart: unless-stopped
     user: "${PUID:-1000}:${PGID:-1000}"
