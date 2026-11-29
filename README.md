@@ -1,5 +1,8 @@
 # Bluecoins MCP Server
 
+> [!NOTE]
+> **Disclaimer:** This is an independent, unofficial project. It is not affiliated with, endorsed by, sponsored by, or otherwise associated with Bluecoins or its developers. All product names and trademarks are the property of their respective owners.
+
 Strictly read-only [FastMCP](https://gofastmcp.com/) server for querying and analyzing personal finance data from a synced **Bluecoins** SQLite database (`bluecoins.fydb`), designed to run in Docker on a local NAS behind an internet-facing reverse proxy.
 
 ## Features
