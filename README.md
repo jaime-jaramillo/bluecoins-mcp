@@ -2,6 +2,8 @@
 
 > [!NOTE]
 > **Disclaimer:** This is an independent, unofficial project. It is not affiliated with, endorsed by, sponsored by, or otherwise associated with Bluecoins or its developers. All product names and trademarks are the property of their respective owners.
+>
+> This software is provided **"as is"**, without warranty, guarantee, or support of any kind. Use it at your own risk — the authors assume no responsibility or liability for any loss of data, database corruption, inaccuracies, or other damages resulting from its use. Always maintain backups of your Bluecoins database.
 
 Strictly read-only [FastMCP](https://gofastmcp.com/) server for querying and analyzing personal finance data from a synced **Bluecoins** SQLite database (`bluecoins.fydb`), designed to run in Docker on a local NAS behind an internet-facing reverse proxy.
 
